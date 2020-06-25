@@ -17,7 +17,10 @@ async def command_manager(message, client):
 		root = True
 	else:
 		root = False
-	await message.delete()
+	try:
+		await message.delete()
+	except discord.errors.NotFound:
+		pass
 	if message.content.lower().startswith('say'):
 		await say.say(message)
 		return
